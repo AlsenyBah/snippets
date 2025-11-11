@@ -35,7 +35,7 @@ class SnippetDetailView(DetailView):
     
     def get_object(self):
         obj = super().get_object()
-        obj.increment_usage()  # Incrémente le compteur à chaque vue
+        obj.increment_usage()  # Incrémente le compteur à chaque vue ou visite
         return obj
 
 def home_view(request):
