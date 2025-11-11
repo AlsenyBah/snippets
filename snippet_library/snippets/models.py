@@ -17,9 +17,9 @@ class SnippetCode(models.Model):
         ('javascript', 'JavaScript'),
         ('html', 'HTML'),
         ('css', 'CSS'),
-        ('django', 'Django'),
+        ('autre', 'Autre'),
         ('sql', 'SQL'),
-        ('bash', 'Bash'),
+        ('cpp', 'C++'),
         ('java', 'Java'),
     ]
     language = models.CharField(

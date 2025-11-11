@@ -3,7 +3,7 @@
 {% block title %}Tous les Snippets - CodeSnippet Library{% endblock %}
 
 {% block content %}
-<h1>📚 Bibliothèque de Snippets</h1>
+<h1>Bibliothèque de Snippets</h1>
 <p>Retrouvez tous vos bouts de code organisés et facilement accessibles.</p>
 
 <form method="get" class="filters">
@@ -26,7 +26,7 @@
     </select>
     
     <a href="{% url 'snippets:snippet_list' %}" class="btn" style="background: #6c757d; color: white;">
-        🔄 Réinitialiser
+        Réinitialiser
     </a>
 </form>
 
@@ -49,10 +49,10 @@
                 {{ snippet.get_difficulty_display }}
             </span>
             <span style="color: #666; font-size: 0.9rem;">
-                📅 {{ snippet.created_at|date:"d/m/Y" }}
+                {{ snippet.created_at|date:"d/m/Y" }}
             </span>
             <span style="color: #666; font-size: 0.9rem;">
-                👁️ {{ snippet.usage_count }} vues
+                {{ snippet.usage_count }} vues
             </span>
         </div>
         

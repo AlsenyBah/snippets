@@ -18,13 +18,13 @@
         <p>Langages Supportés</p>
     </div>
     <div class="stat-card">
-        <h3>💖</h3>
+        <h3></h3>
         <p>Open Source</p>
     </div>
 </div>
 
 <div class="card">
-    <h2>📊 Snippets Populaires</h2>
+    <h2>Snippets Populaires</h2>
     <div class="popular-snippets">
         {% for snippet in popular_snippets %}
         <div class="card" style="margin-bottom: 1rem;">
@@ -42,7 +42,7 @@
                     {% else %}expert{% endif %}">
                     {{ snippet.get_difficulty_display }}
                 </span>
-                <span>👁️ {{ snippet.usage_count }} vues</span>
+                <span> {{ snippet.usage_count }} vues</span>
             </div>
             <p>{{ snippet.description|truncatewords:20 }}</p>
         </div>
@@ -54,7 +54,7 @@
 
 <div style="text-align: center; margin-top: 2rem;">
     <a href="{% url 'snippets:snippet_list' %}" class="btn btn-primary">
-        📚 Explorer tous les Snippets
+        Explorer tous les Snippets
     </a>
 </div>
 {% endblock %}

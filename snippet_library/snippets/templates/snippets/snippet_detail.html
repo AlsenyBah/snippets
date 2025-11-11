@@ -17,27 +17,27 @@
                     {{ snippet.get_difficulty_display }}
                 </span>
                 <span style="color: #666;">
-                    📅 Créé le {{ snippet.created_at|date:"d/m/Y" }}
+                    Créé le {{ snippet.created_at|date:"d/m/Y" }}
                 </span>
                 <span style="color: #666;">
-                    👁️ {{ snippet.usage_count }} vues
+                    {{ snippet.usage_count }} vues
                 </span>
             </div>
         </div>
         <a href="{% url 'snippets:snippet_list' %}" class="btn" style="background: #6c757d; color: white;">
-            ↩️ Retour
+            ↩Retour
         </a>
     </div>
 
     {% if snippet.description %}
     <div style="margin-bottom: 2rem;">
-        <h3>📝 Description</h3>
+        <h3>Description</h3>
         <p style="white-space: pre-line;">{{ snippet.description }}</p>
     </div>
     {% endif %}
 
     <div style="margin-bottom: 2rem;">
-        <h3>💻 Code</h3>
+        <h3>Code</h3>
         <div class="code-block">
             <pre><code>{{ snippet.code }}</code></pre>
         </div>
@@ -45,19 +45,19 @@
 
     {% if snippet.code_file %}
     <div style="margin-bottom: 2rem;">
-        <h3>📎 Fichier Joint</h3>
+        <h3>Fichier Joint</h3>
         <a href="{{ snippet.code_file.url }}" class="btn btn-primary" target="_blank">
-            📥 Télécharger le fichier
+            Télécharger le fichier
         </a>
     </div>
     {% endif %}
 
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
         <button onclick="copyToClipboard()" class="btn btn-primary">
-            📋 Copier le code
+            Copier le code
         </button>
         <a href="/admin/snippets/snippetcode/{{ snippet.id }}/change/" class="btn" style="background: #ffc107; color: black;">
-            ✏️ Modifier
+             Modifier
         </a>
     </div>
 </div>
@@ -66,7 +66,7 @@
 function copyToClipboard() {
     const code = `{{ snippet.code|escapejs }}`;
     navigator.clipboard.writeText(code).then(function() {
-        alert('Code copié dans le presse-papier ! 📋');
+        alert('Code copié dans le presse-papier !');
     }, function(err) {
         console.error('Erreur lors de la copie: ', err);
     });
