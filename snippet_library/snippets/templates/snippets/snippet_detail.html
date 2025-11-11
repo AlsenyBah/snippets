@@ -1,0 +1,75 @@
+{% extends 'snippets/base.html' %}
+
+{% block title %}{{ snippet.title }} - CodeSnippet Library{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 1rem;">
+        <div style="flex: 1;">
+            <h1>{{ snippet.title }}</h1>
+            <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span class="language-badge {{ snippet.language }}">{{ snippet.get_language_display }}</span>
+                <span class="difficulty-badge 
+                    {% if snippet.difficulty == 1 %}beginner
+                    {% elif snippet.difficulty == 2 %}intermediate
+                    {% elif snippet.difficulty == 3 %}advanced
+                    {% else %}expert{% endif %}">
+                    {{ snippet.get_difficulty_display }}
+                </span>
+                <span style="color: #666;">
+                    📅 Créé le {{ snippet.created_at|date:"d/m/Y" }}
+                </span>
+                <span style="color: #666;">
+                    👁️ {{ snippet.usage_count }} vues
+                </span>
+            </div>
+        </div>
+        <a href="{% url 'snippets:snippet_list' %}" class="btn" style="background: #6c757d; color: white;">
+            ↩️ Retour
+        </a>
+    </div>
+
+    {% if snippet.description %}
+    <div style="margin-bottom: 2rem;">
+        <h3>📝 Description</h3>
+        <p style="white-space: pre-line;">{{ snippet.description }}</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-bottom: 2rem;">
+        <h3>💻 Code</h3>
+        <div class="code-block">
+            <pre><code>{{ snippet.code }}</code></pre>
+        </div>
+    </div>
+
+    {% if snippet.code_file %}
+    <div style="margin-bottom: 2rem;">
+        <h3>📎 Fichier Joint</h3>
+        <a href="{{ snippet.code_file.url }}" class="btn btn-primary" target="_blank">
+            📥 Télécharger le fichier
+        </a>
+    </div>
+    {% endif %}
+
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button onclick="copyToClipboard()" class="btn btn-primary">
+            📋 Copier le code
+        </button>
+        <a href="/admin/snippets/snippetcode/{{ snippet.id }}/change/" class="btn" style="background: #ffc107; color: black;">
+            ✏️ Modifier
+        </a>
+    </div>
+</div>
+
+<script>
+function copyToClipboard() {
+    const code = `{{ snippet.code|escapejs }}`;
+    navigator.clipboard.writeText(code).then(function() {
+        alert('Code copié dans le presse-papier ! 📋');
+    }, function(err) {
+        console.error('Erreur lors de la copie: ', err);
+    });
+}
+</script>
+{% endblock %}

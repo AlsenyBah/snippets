@@ -1,0 +1,81 @@
+{% extends 'snippets/base.html' %}
+
+{% block title %}Tous les Snippets - CodeSnippet Library{% endblock %}
+
+{% block content %}
+<h1>📚 Bibliothèque de Snippets</h1>
+<p>Retrouvez tous vos bouts de code organisés et facilement accessibles.</p>
+
+<form method="get" class="filters">
+    <select name="language" class="filter-select" onchange="this.form.submit()">
+        <option value="">Tous les langages</option>
+        {% for lang_code, lang_name in languages %}
+            <option value="{{ lang_code }}" {% if request.GET.language == lang_code %}selected{% endif %}>
+                {{ lang_name }}
+            </option>
+        {% endfor %}
+    </select>
+    
+    <select name="difficulty" class="filter-select" onchange="this.form.submit()">
+        <option value="">Toutes les difficultés</option>
+        {% for diff_code, diff_name in difficulties %}
+            <option value="{{ diff_code }}" {% if request.GET.difficulty == diff_code|stringformat:"i" %}selected{% endif %}>
+                {{ diff_name }}
+            </option>
+        {% endfor %}
+    </select>
+    
+    <a href="{% url 'snippets:snippet_list' %}" class="btn" style="background: #6c757d; color: white;">
+        🔄 Réinitialiser
+    </a>
+</form>
+
+<div class="snippets-grid">
+    {% for snippet in snippets %}
+    <div class="card">
+        <h3>
+            <a href="{% url 'snippets:snippet_detail' snippet.pk %}" style="text-decoration: none; color: inherit;">
+                {{ snippet.title }}
+            </a>
+        </h3>
+        
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span class="language-badge {{ snippet.language }}">{{ snippet.get_language_display }}</span>
+            <span class="difficulty-badge 
+                {% if snippet.difficulty == 1 %}beginner
+                {% elif snippet.difficulty == 2 %}intermediate
+                {% elif snippet.difficulty == 3 %}advanced
+                {% else %}expert{% endif %}">
+                {{ snippet.get_difficulty_display }}
+            </span>
+            <span style="color: #666; font-size: 0.9rem;">
+                📅 {{ snippet.created_at|date:"d/m/Y" }}
+            </span>
+            <span style="color: #666; font-size: 0.9rem;">
+                👁️ {{ snippet.usage_count }} vues
+            </span>
+        </div>
+        
+        {% if snippet.description %}
+        <p style="margin-bottom: 1rem;">{{ snippet.description|truncatewords:30 }}</p>
+        {% endif %}
+        
+        <div class="code-preview">
+            <pre style="background: #f8f9fa; padding: 1rem; border-radius: 5px; overflow: hidden; font-size: 0.8rem;">
+<code>{{ snippet.code|truncatewords:20 }}</code></pre>
+        </div>
+        
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'snippets:snippet_detail' snippet.pk %}" class="btn btn-primary">
+                👀 Voir le snippet
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="card">
+        <h3>Aucun snippet trouvé</h3>
+        <p>Aucun snippet ne correspond à vos critères de recherche.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

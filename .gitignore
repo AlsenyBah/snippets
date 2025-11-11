@@ -1,0 +1,27 @@
+# Environnements virtuels
+env/
+venv/
+
+# Fichiers Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers de migrations (si tu veux les exclure au début)
+*/migrations/__pycache__/
+*/migrations/*.py
+
+# Fichiers système
+*.log
+*.pot
+*.mo
+
+# VS Code / PyCharm
+.vscode/
+.idea/
+
+# OneDrive sync
+*.tmp

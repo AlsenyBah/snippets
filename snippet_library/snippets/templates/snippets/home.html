@@ -1,0 +1,60 @@
+{% extends 'snippets/base.html' %}
+
+{% block title %}Accueil - CodeSnippet Library{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Bienvenue dans votre CodeSnippet Library</h1>
+    <p>Votre bibliothèque personnelle de bouts de code réutilisables</p>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_snippets }}</h3>
+        <p>Snippets Disponibles</p>
+    </div>
+    <div class="stat-card">
+        <h3>10+</h3>
+        <p>Langages Supportés</p>
+    </div>
+    <div class="stat-card">
+        <h3>💖</h3>
+        <p>Open Source</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📊 Snippets Populaires</h2>
+    <div class="popular-snippets">
+        {% for snippet in popular_snippets %}
+        <div class="card" style="margin-bottom: 1rem;">
+            <h3>
+                <a href="{% url 'snippets:snippet_detail' snippet.pk %}" style="text-decoration: none; color: inherit;">
+                    {{ snippet.title }}
+                </a>
+            </h3>
+            <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                <span class="language-badge {{ snippet.language }}">{{ snippet.get_language_display }}</span>
+                <span class="difficulty-badge 
+                    {% if snippet.difficulty == 1 %}beginner
+                    {% elif snippet.difficulty == 2 %}intermediate
+                    {% elif snippet.difficulty == 3 %}advanced
+                    {% else %}expert{% endif %}">
+                    {{ snippet.get_difficulty_display }}
+                </span>
+                <span>👁️ {{ snippet.usage_count }} vues</span>
+            </div>
+            <p>{{ snippet.description|truncatewords:20 }}</p>
+        </div>
+        {% empty %}
+        <p>Aucun snippet populaire pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'snippets:snippet_list' %}" class="btn btn-primary">
+        📚 Explorer tous les Snippets
+    </a>
+</div>
+{% endblock %}
